@@ -1,0 +1,21 @@
+---
+layout: page
+title: Blog
+subtitle: Anotações, ensaios e descobertas.
+lang: pt
+permalink: /blog/
+---
+
+{%- assign posts = site.posts | where: "lang", "pt" -%}
+{%- if posts.size > 0 -%}
+<ul class="post-list">
+  {%- for post in posts -%}
+  <li class="post-list__item">
+    <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%-d de %B de %Y" }}</time>
+    <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+  </li>
+  {%- endfor -%}
+</ul>
+{%- else -%}
+<p class="muted">Ainda não há posts publicados.</p>
+{%- endif -%}

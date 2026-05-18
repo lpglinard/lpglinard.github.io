@@ -1,0 +1,18 @@
+/* Rouge — esquema sóbrio compatível com light/dark */
+.highlight { background: var(--color-code-bg); border-radius: var(--radius); }
+.highlight pre { margin: 0; background: transparent; }
+
+.highlight .c, .highlight .c1, .highlight .cm, .highlight .cs { color: #7a7a72; font-style: italic; }
+.highlight .k, .highlight .kd, .highlight .kn, .highlight .kp, .highlight .kr, .highlight .kt { color: #8e3f12; font-weight: 600; }
+.highlight .s, .highlight .s1, .highlight .s2 { color: #2f7a3a; }
+.highlight .nb, .highlight .nf, .highlight .nx { color: #205080; }
+.highlight .mi, .highlight .mf { color: #884a00; }
+.highlight .o, .highlight .p { color: var(--color-fg); }
+
+@media (prefers-color-scheme: dark) {
+  .highlight .c, .highlight .c1, .highlight .cm, .highlight .cs { color: #8a877c; }
+  .highlight .k, .highlight .kd, .highlight .kn, .highlight .kp, .highlight .kr, .highlight .kt { color: #e08456; }
+  .highlight .s, .highlight .s1, .highlight .s2 { color: #88c98c; }
+  .highlight .nb, .highlight .nf, .highlight .nx { color: #82b3e5; }
+  .highlight .mi, .highlight .mf { color: #e3b07a; }
+}

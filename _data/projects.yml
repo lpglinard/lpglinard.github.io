@@ -1,0 +1,20 @@
+- name: "lpglinard.github.io"
+  description_pt: "Página pessoal estática feita com Jekyll, bilíngue (PT/EN), tema próprio sem dependências externas."
+  description_en: "Static personal site built with Jekyll, bilingual (PT/EN), with a hand-rolled theme and zero external dependencies."
+  stack: [Jekyll, SCSS, GitHub Pages]
+  url: "https://lpglinard.github.io"
+  source: "https://github.com/lpglinard/lpglinard.github.io"
+
+- name: "Projeto exemplo"
+  description_pt: "Substitua este item editando _data/projects.yml — descreva um projeto, link para o repositório e/ou demo."
+  description_en: "Replace this entry by editing _data/projects.yml — describe a project, link to the repo and/or live demo."
+  stack: [TBD]
+  url: ""
+  source: ""
+
+- name: "Outro projeto"
+  description_pt: "Mais um placeholder para você ir povoando a lista conforme publica novos trabalhos."
+  description_en: "Another placeholder for you to fill in as you publish new work."
+  stack: [TBD]
+  url: ""
+  source: ""

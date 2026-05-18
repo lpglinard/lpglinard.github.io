@@ -1,0 +1,36 @@
+---
+layout: default
+---
+{%- assign lang = page.lang | default: "pt" -%}
+{%- assign t = site.data.i18n[lang] -%}
+{%- if lang == "en" -%}
+  {%- assign date_fmt = "%B %-d, %Y" -%}
+  {%- assign blog_url = "/en/blog/" -%}
+{%- else -%}
+  {%- assign date_fmt = "%-d de %B de %Y" -%}
+  {%- assign blog_url = "/blog/" -%}
+{%- endif -%}
+
+<article class="post container">
+  <header class="post__header">
+    <h1>{{ page.title }}</h1>
+    <p class="post__meta">
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ t.ui.posted_on }} {{ page.date | date: date_fmt }}</time>
+      {%- if page.tags and page.tags.size > 0 -%}
+        <span class="post__tags">
+        {%- for tag in page.tags -%}
+          <span class="tag">#{{ tag }}</span>
+        {%- endfor -%}
+        </span>
+      {%- endif -%}
+    </p>
+  </header>
+
+  <div class="prose">
+    {{ content }}
+  </div>
+
+  <footer class="post__footer">
+    <a class="back-link" href="{{ blog_url | relative_url }}">&larr; {{ t.ui.all_posts }}</a>
+  </footer>
+</article>

@@ -1,0 +1,40 @@
+pt:
+  nav:
+    home: Início
+    about: Sobre
+    projects: Projetos
+    blog: Blog
+    contact: Contato
+  ui:
+    skip_to_content: Pular para o conteúdo
+    read_more: Continuar lendo
+    posted_on: Publicado em
+    all_posts: Todos os posts
+    recent_posts: Posts recentes
+    no_posts: Ainda não há posts publicados.
+    featured_projects: Projetos em destaque
+    view_project: Ver projeto
+    source: Código
+    back_home: Voltar para a página inicial
+    rights: Todos os direitos reservados.
+    switch_lang: English
+en:
+  nav:
+    home: Home
+    about: About
+    projects: Projects
+    blog: Blog
+    contact: Contact
+  ui:
+    skip_to_content: Skip to content
+    read_more: Read more
+    posted_on: Posted on
+    all_posts: All posts
+    recent_posts: Recent posts
+    no_posts: No posts yet.
+    featured_projects: Featured projects
+    view_project: View project
+    source: Source
+    back_home: Back to home
+    rights: All rights reserved.
+    switch_lang: Português

@@ -1,0 +1,34 @@
+{%- assign lang = page.lang | default: "pt" -%}
+{%- assign t = site.data.i18n[lang] -%}
+{%- if lang == "en" -%}
+  {%- assign home_url = "/en/" -%}
+  {%- assign about_url = "/en/about/" -%}
+  {%- assign projects_url = "/en/projects/" -%}
+  {%- assign blog_url = "/en/blog/" -%}
+  {%- assign contact_url = "/en/contact/" -%}
+  {%- assign switch_url = "/" -%}
+  {%- assign switch_lang = "pt" -%}
+{%- else -%}
+  {%- assign home_url = "/" -%}
+  {%- assign about_url = "/sobre/" -%}
+  {%- assign projects_url = "/projetos/" -%}
+  {%- assign blog_url = "/blog/" -%}
+  {%- assign contact_url = "/contato/" -%}
+  {%- assign switch_url = "/en/" -%}
+  {%- assign switch_lang = "en" -%}
+{%- endif -%}
+
+<header class="site-header" role="banner">
+  <a class="skip-link" href="#main">{{ t.ui.skip_to_content }}</a>
+  <div class="container site-header__inner">
+    <a class="site-title" href="{{ home_url | relative_url }}">{{ site.title }}</a>
+    <nav class="site-nav" aria-label="primary">
+      <a href="{{ home_url | relative_url }}">{{ t.nav.home }}</a>
+      <a href="{{ about_url | relative_url }}">{{ t.nav.about }}</a>
+      <a href="{{ projects_url | relative_url }}">{{ t.nav.projects }}</a>
+      <a href="{{ blog_url | relative_url }}">{{ t.nav.blog }}</a>
+      <a href="{{ contact_url | relative_url }}">{{ t.nav.contact }}</a>
+      <a class="lang-switch" href="{{ switch_url | relative_url }}" rel="alternate" hreflang="{{ switch_lang }}">{{ t.ui.switch_lang }}</a>
+    </nav>
+  </div>
+</header>

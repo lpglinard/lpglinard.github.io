@@ -1,0 +1,73 @@
+# --- Site ---
+title: Lucas Linard
+tagline_pt: "Engenheiro, pesquisador e curioso por natureza."
+tagline_en: "Engineer, researcher and incurably curious."
+description_pt: "Página pessoal de Lucas Linard — projetos, escritos e contato."
+description_en: "Lucas Linard's personal page — projects, writing and contact."
+author: Lucas Linard
+email: contato@wayfar.io
+url: "https://lpglinard.github.io"
+baseurl: ""
+lang: pt-BR
+
+# --- Social ---
+social:
+  github: lpglinard
+  linkedin: lpglinard
+  email: contato@wayfar.io
+
+# --- Build ---
+markdown: kramdown
+highlighter: rouge
+permalink: /blog/:year/:month/:day/:title/
+timezone: America/Sao_Paulo
+
+# --- Collections ---
+collections:
+  projects:
+    output: false
+
+# --- Defaults ---
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      lang: pt
+  - scope:
+      path: "en"
+    values:
+      lang: en
+  - scope:
+      path: "en/_posts"
+      type: posts
+    values:
+      layout: post
+      lang: en
+  - scope:
+      path: ""
+    values:
+      layout: page
+      lang: pt
+
+# --- Plugins (suportados pelo GitHub Pages) ---
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+  - jekyll-paginate
+
+paginate: 5
+paginate_path: "/blog/page:num/"
+
+# --- Excludes ---
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - node_modules
+  - README.md
+  - .github
+  - .jekyll-cache
+  - en/_posts

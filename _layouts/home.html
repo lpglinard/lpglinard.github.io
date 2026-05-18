@@ -1,0 +1,60 @@
+---
+layout: default
+---
+{%- assign lang = page.lang | default: "pt" -%}
+{%- assign t = site.data.i18n[lang] -%}
+{%- if lang == "en" -%}
+  {%- assign tagline = site.tagline_en -%}
+  {%- assign blog_url = "/en/blog/" -%}
+  {%- assign projects_url = "/en/projects/" -%}
+  {%- assign date_fmt = "%B %-d, %Y" -%}
+  {%- assign posts_collection = site.posts | where: "lang", "en" -%}
+{%- else -%}
+  {%- assign tagline = site.tagline_pt -%}
+  {%- assign blog_url = "/blog/" -%}
+  {%- assign projects_url = "/projetos/" -%}
+  {%- assign date_fmt = "%-d de %B de %Y" -%}
+  {%- assign posts_collection = site.posts | where: "lang", "pt" -%}
+{%- endif -%}
+
+<section class="hero container">
+  <h1 class="hero__title">{{ site.author }}</h1>
+  <p class="hero__tagline">{{ tagline }}</p>
+  <div class="prose hero__bio">
+    {{ content }}
+  </div>
+</section>
+
+<section class="container home-section">
+  <h2 class="home-section__title">{{ t.ui.featured_projects }}</h2>
+  <ul class="project-grid">
+    {%- for project in site.data.projects limit: 3 -%}
+    <li class="project-card">
+      <h3 class="project-card__title">{{ project.name }}</h3>
+      <p class="project-card__desc">{% if lang == "en" %}{{ project.description_en | default: project.description_pt }}{% else %}{{ project.description_pt }}{% endif %}</p>
+      <p class="project-card__links">
+        {%- if project.url -%}<a href="{{ project.url }}" target="_blank" rel="noopener">{{ t.ui.view_project }}</a>{%- endif -%}
+        {%- if project.source -%} · <a href="{{ project.source }}" target="_blank" rel="noopener">{{ t.ui.source }}</a>{%- endif -%}
+      </p>
+    </li>
+    {%- endfor -%}
+  </ul>
+  <p><a class="more-link" href="{{ projects_url | relative_url }}">{{ t.nav.projects }} &rarr;</a></p>
+</section>
+
+<section class="container home-section">
+  <h2 class="home-section__title">{{ t.ui.recent_posts }}</h2>
+  {%- if posts_collection.size > 0 -%}
+  <ul class="post-list">
+    {%- for post in posts_collection limit: 3 -%}
+    <li class="post-list__item">
+      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: date_fmt }}</time>
+      <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+    </li>
+    {%- endfor -%}
+  </ul>
+  <p><a class="more-link" href="{{ blog_url | relative_url }}">{{ t.ui.all_posts }} &rarr;</a></p>
+  {%- else -%}
+  <p class="muted">{{ t.ui.no_posts }}</p>
+  {%- endif -%}
+</section>
